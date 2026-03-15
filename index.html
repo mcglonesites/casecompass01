@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Compass — Anterior Tibial CTO</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A2240;
+    --navy-mid: #0E3060;
+    --teal: #00B5CC;
+    --teal-dark: #008FA3;
+    --teal-light: #E0F7FA;
+    --teal-pale: #F0FBFD;
+    --white: #FFFFFF;
+    --off-white: #F7F9FB;
+    --text-primary: #0A2240;
+    --text-body: #2C3E50;
+    --text-muted: #6B7C93;
+    --border: #D8E4EE;
+    --card-bg: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-body);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── TOP HEADER ─────────────────────────────────────────────────────── */
+  .site-header {
+    background: var(--navy);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .site-header .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+  }
+  .site-header .logo span { color: rgba(255,255,255,0.5); font-size: 13px; font-family: 'DM Sans', sans-serif; margin-left: 12px; font-weight: 300; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .yt-link { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.65); text-decoration: none; letter-spacing: 0.04em; border: 1px solid rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; transition: all 0.18s; }
+  .yt-link:hover { color: white; border-color: rgba(255,255,255,0.4); }
+  .site-header .device-badge {
+    background: rgba(0,181,204,0.15);
+    border: 1px solid rgba(0,181,204,0.35);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── HERO ──────────────────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, #0d4a5e 100%);
+    padding: 3.5rem 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,181,204,0.12);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: 40px;
+    top: 40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,181,204,0.08);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    max-width: 640px;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-top: 2rem;
+    max-width: 780px;
+  }
+  .meta-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+  }
+  .meta-item .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 3px;
+  }
+  .meta-item .value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.88);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* ── SUMMARY SECTION ──────────────────────────────────────────────── */
+  .summary-section {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2.5rem;
+  }
+  .summary-inner { max-width: 820px; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .summary-text {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--text-body);
+    margin-bottom: 1.75rem;
+  }
+
+  .learning-points {
+    background: var(--teal-pale);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 1.25rem 1.5rem;
+  }
+  .learning-points h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: 0.75rem;
+  }
+  .learning-points ul { list-style: none; }
+  .learning-points li {
+    font-size: 14px;
+    color: var(--text-body);
+    padding: 0.35rem 0 0.35rem 1.25rem;
+    position: relative;
+    line-height: 1.55;
+  }
+  .learning-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  /* ── MAIN CONTENT ─────────────────────────────────────────────────── */
+  .content-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem 4rem;
+  }
+
+  /* ── SECTION BLOCK ────────────────────────────────────────────────── */
+  .case-section {
+    margin-bottom: 2.25rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: white;
+  }
+
+  .section-header {
+    background: var(--navy);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-header h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: white;
+  }
+  .section-header .timestamp {
+    font-size: 11px;
+    color: rgba(0,181,204,0.7);
+    font-weight: 400;
+  }
+
+  .section-narrative {
+    padding: 1.25rem 1.5rem 1rem;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--text-body);
+    border-bottom: 1px solid var(--border);
+  }
+  .section-narrative ul {
+    list-style: none;
+    margin-top: 0.5rem;
+  }
+  .section-narrative li {
+    padding: 0.2rem 0 0.2rem 1.1rem;
+    position: relative;
+    font-size: 14px;
+  }
+  .section-narrative li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+  }
+  .section-narrative p + p { margin-top: 0.6rem; }
+
+  /* ── INSIGHT TABS ─────────────────────────────────────────────────── */
+  .insight-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--off-white);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 0.6rem 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+    position: relative;
+  }
+  .tab-btn:hover { color: var(--navy); background: rgba(0,0,0,0.02); }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--teal);
+    background: white;
+    font-weight: 600;
+  }
+  .tab-btn .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+  .tab-btn.t-clinical .dot { background: #4A90D9; }
+  .tab-btn.t-consider .dot { background: #E8A838; }
+  .tab-btn.t-product .dot { background: var(--teal); }
+
+  .insight-panel {
+    display: none;
+    padding: 1.1rem 1.5rem 1.25rem;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-body);
+    animation: fadeIn 0.2s ease;
+  }
+  .insight-panel.active { display: block; }
+  .insight-panel p + p { margin-top: 0.6rem; }
+  .insight-panel ul { list-style: none; margin-top: 0.4rem; }
+  .insight-panel li {
+    padding: 0.25rem 0 0.25rem 1.1rem;
+    position: relative;
+  }
+  .insight-panel li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+  }
+
+  .panel-clinical { background: #f4f8fd; }
+  .panel-consider { background: #fdf9f2; }
+  .panel-product { background: var(--teal-pale); }
+
+  .panel-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .panel-clinical .panel-label { color: #2a6db5; }
+  .panel-consider .panel-label { color: #9a6b10; }
+  .panel-product .panel-label { color: var(--teal-dark); }
+
+  blockquote {
+    border-left: 3px solid var(--teal);
+    margin: 0.75rem 0;
+    padding: 0.5rem 0 0.5rem 1rem;
+  }
+  blockquote .attrib {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+    letter-spacing: 0.03em;
+  }
+  blockquote p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ── CONVERSATION STARTERS ────────────────────────────────────────── */
+  .conversation-section {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 2rem 2rem 2rem;
+    margin-top: 0.5rem;
+  }
+  .conversation-section .section-label { color: var(--teal); margin-bottom: 1rem; }
+  .conversation-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: white;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .question-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.85rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .q-num {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .question-card p {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ────────────────────────────────────────────────────────── */
+  .page-footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0;
+  }
+  .page-footer span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+  .page-footer .sw-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+  .page-footer .sw-logo strong { color: var(--teal); font-family: 'DM Sans', sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header class="site-header">
+  <div class="logo">Case Compass <span>Shockwave IVL</span></div>
+  <div class="header-right"><a href="https://youtu.be/PsqwkkAYVWQ" target="_blank" class="yt-link"><div class="device-badge">Javelin + 3mm IVL Balloon</div>#9654; Watch Video</a><div class="device-badge">Javelin + 3mm IVL Balloon</div></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Below-the-Knee · Anterior Tibial CTO · Case #1</div>
+  <h1>Long-Segment <em>Anterior Tibial CTO</em> with Heel Ulcer</h1>
+  <div class="meta-grid">
+    <div class="meta-item">
+      <div class="label">Patient</div>
+      <div class="value">86M · Heel ulcer · Superficial</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Disease</div>
+      <div class="value">AT occluded · PT occluded · Peroneal-only runoff</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Devices Used</div>
+      <div class="value">Javelin Crossing Catheter · 3mm Shockwave IVL Balloon</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Outcome</div>
+      <div class="value">Palpable DP pulse · Heel healed</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE SUMMARY -->
+<section class="summary-section">
+  <div class="summary-inner">
+    <div class="section-label">Case Overview</div>
+    <p class="summary-text">
+      An 86-year-old male with a superficial heel ulcer and multilevel tibial occlusion — both the anterior and posterior tibial arteries completely occluded, leaving only peroneal runoff — underwent tibial CTO crossing using the Shockwave Javelin catheter followed by IVL balloon treatment of the anterior tibial artery. IVUS confirmed vessel sizing at 3&nbsp;mm. Post-procedure, the patient developed a palpable dorsalis pedis pulse, a definitive sign of restored foot perfusion. The heel ulcer was subsequently debrided and healed well. This case illustrates the Javelin-to-IVL workflow on a long-segment tibial CTO in a complex elderly patient.
+    </p>
+    <div class="learning-points">
+      <h3>Key Learning Points</h3>
+      <ul>
+        <li>Peroneal-only runoff provides no direct foot perfusion — AT or PT revascularization is required for wound healing</li>
+        <li>The Javelin crossing catheter and the IVL treatment balloon are distinct products — the Javelin crosses, the balloon treats</li>
+        <li>IVUS-guided balloon sizing avoids oversizing (dissection risk) or undersizing (undertreated calcium) in small tibial vessels</li>
+        <li>A palpable dorsalis pedis pulse post-procedure is the strongest predictor of wound healing success</li>
+        <li>Debridement should always follow revascularization, not precede it, in ischemic wounds</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN SECTIONS -->
+<main class="content-wrapper">
+
+  <!-- SECTION 1 -->
+  <div class="case-section">
+    <div class="section-header">
+      <h2>Section 1 — History &amp; Presentation</h2>
+      <span class="timestamp">0:19 – 0:34</span>
+    </div>
+    <div class="section-narrative">
+      <p>An 86-year-old male presented with a heel ulcer on the right foot. Despite its alarming appearance, the wound was superficial — lifting the outer layer revealed healthy granulation tissue underneath, a favorable prognostic sign.</p>
+      <p>The patient had significant multilevel tibial disease: the anterior tibial (AT) and posterior tibial (PT) arteries were both completely occluded. The peroneal artery was the sole runoff vessel. The SFA and popliteal arteries were clean. The physician's goal was to revascularize the AT — the vessel most directly responsible for perfusing the dorsum of the foot — to promote wound healing.</p>
+    </div>
+    <div class="insight-tabs">
+      <button class="tab-btn t-clinical active" onclick="switchTab(this, 'sec1', 'clinical')">
+        <span class="dot"></span>Clinical Insights
+      </button>
+      <button class="tab-btn t-consider" onclick="switchTab(this, 'sec1', 'consider')">
+        <span class="dot"></span>Other Considerations
+      </button>
+      <button class="tab-btn t-product" onclick="switchTab(this, 'sec1', 'product')">
+        <span class="dot"></span>Product
+      </button>
+    </div>
+    <div id="sec1-clinical" class="insight-panel panel-clinical active">
+      
+      <p>When a physician says the wound looks "superficial with healthy tissue below," this is meaningful: it suggests intact microvascular perfusion at the wound bed. The problem is not local tissue death — it is inadequate macrovascular inflow. Revascularization is more likely to heal a superficial wound than a deep necrotic one.</p>
+      <p>The peroneal artery is the workhorse of tibial runoff but does not supply the foot directly — it has no direct plantar or dorsal branch. Peroneal-only runoff means the foot is essentially ischemic at rest; restoring AT or PT flow is critical for wound healing.</p>
+    </div>
+    <div id="sec1-consider" class="insight-panel panel-consider">
+      
+      <p>Could have accepted peroneal-only runoff and managed the wound conservatively — reasonable in a lower-risk wound, but with an active heel ulcer in an 86-year-old, non-healing and amputation risk are high without direct foot perfusion.</p>
+      <p>Could have targeted the posterior tibial — but the physician elected the AT, likely because it feeds the dorsalis pedis and provides more direct flow to the heel ulcer territory.</p>
+    </div>
+    <div id="sec1-product" class="insight-panel panel-product">
+      
+      <p>No Shockwave-specific product observation is prominent in this section — the clinical history section establishes the disease burden and sets up the rationale for IVL. The product story begins at crossing and treatment.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="case-section">
+    <div class="section-header">
+      <h2>Section 2 — Anatomy, Imaging &amp; Diagnosis</h2>
+      <span class="timestamp">0:19 – 0:55</span>
+    </div>
+    <div class="section-narrative">
+      <p>Diagnostic angiogram confirmed:</p>
+      <ul>
+        <li>SFA and popliteals: clean, no significant disease</li>
+        <li>AT: totally occluded (long-segment CTO)</li>
+        <li>Posterior tibial: occluded</li>
+        <li>Peroneal: patent, sole runoff</li>
+        <li>Medial plantar: faint, minimally visible</li>
+        <li>Dorsalis pedis: only a wisp visible on pre-procedure imaging</li>
+      </ul>
+      <p style="margin-top:0.6rem;">After crossing the AT CTO, IVUS was performed and confirmed a reasonable vessel diameter — sized at approximately 3&nbsp;mm — guiding selection of the Shockwave balloon.</p>
+    </div>
+    <div class="insight-tabs">
+      <button class="tab-btn t-clinical active" onclick="switchTab(this, 'sec2', 'clinical')">
+        <span class="dot"></span>Clinical Insights
+      </button>
+      <button class="tab-btn t-consider" onclick="switchTab(this, 'sec2', 'consider')">
+        <span class="dot"></span>Other Considerations
+      </button>
+      <button class="tab-btn t-product" onclick="switchTab(this, 'sec2', 'product')">
+        <span class="dot"></span>Product
+      </button>
+    </div>
+    <div id="sec2-clinical" class="insight-panel panel-clinical active">
+      
+      <p>A "wisp" of the dorsalis pedis on angiogram means there is residual collateral flow but the main channel is occluded. This tells the physician the vessel is present and presumably reconstructable — it's not gone, just blocked. This is why crossing the AT was attempted rather than abandoned.</p>
+      <p>IVUS is used here specifically for sizing. Angiography alone underestimates true vessel lumen diameter because it shows a 2D silhouette of a 3D calcified tube. IVUS gives a cross-sectional view — intima to intima — ensuring the IVL catheter and balloon are correctly sized.</p>
+    </div>
+    <div id="sec2-consider" class="insight-panel panel-consider">
+      
+      <p>Could have sized by angiographic estimation alone — common practice, but in calcified vessels angiography systematically underestimates true lumen diameter. IVUS-guided sizing is the higher-standard approach and is specifically called out as the physician's preference.</p>
+    </div>
+    <div id="sec2-product" class="insight-panel panel-product">
+      
+      <p>The 3&nbsp;mm Shockwave balloon was selected based on IVUS sizing — this is best-practice technique and aligns with the IFU. In calcified tibials, upsizing without IVUS guidance risks perforation; undersizing leaves calcium undertreated. IVUS-guided IVL catheter selection is the way to maximize treatment efficacy.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="case-section">
+    <div class="section-header">
+      <h2>Section 3 — Access, Crossing &amp; Setup</h2>
+      <span class="timestamp">0:34 – 1:15</span>
+    </div>
+    <div class="section-narrative">
+      <p>The physician used the Javelin catheter to cross the long-segment AT CTO. The technique involved parking the Javelin just proximal to the occlusion, activating lithotripsy pulses while slowly advancing the wire and catheter through the lesion. The physician noted moving at a deliberate pace — too slow and you consume the catheter's useful length; too fast and you risk subintimal positioning.</p>
+      <p>This approach — parking and pulsing while advancing — was identified as key to maintaining true lumen crossing through a long-segment CTO.</p>
+    </div>
+    <div class="insight-tabs">
+      <button class="tab-btn t-clinical active" onclick="switchTab(this, 'sec3', 'clinical')">
+        <span class="dot"></span>Clinical Insights
+      </button>
+      <button class="tab-btn t-consider" onclick="switchTab(this, 'sec3', 'consider')">
+        <span class="dot"></span>Other Considerations
+      </button>
+      <button class="tab-btn t-product" onclick="switchTab(this, 'sec3', 'product')">
+        <span class="dot"></span>Product
+      </button>
+    </div>
+    <div id="sec3-clinical" class="insight-panel panel-clinical active">
+      
+      <p>The Javelin is a crossing catheter — it is not a treatment balloon. It uses IVL energy to soften and crack calcified occlusions at the cap, enabling wire and catheter advancement in a true lumen trajectory. This is distinct from the treatment catheters (E8, M5+, etc.) that deliver IVL for luminal gain after crossing.</p>
+      <p>Long-segment CTOs are among the most challenging lesions in peripheral intervention because the entire length must be traversed before any treatment can be delivered. The Javelin's sonic energy helps fracture the organized calcium and fibrous cap that would otherwise deflect a wire into the adventitia.</p>
+    </div>
+    <div id="sec3-consider" class="insight-panel panel-consider">
+      
+      <p>Could have used a standard .014" or .018" wire with a support catheter — standard of care, but with a high subintimal entry rate on long calcified CTOs. IVL via Javelin reduces the force required at the cap and may improve true lumen crossing rates.</p>
+    </div>
+    <div id="sec3-product" class="insight-panel panel-product">
+      
+      <p>This case highlights the Javelin as a crossing-specific tool — a distinct product from the IVL treatment balloons. Reps should be comfortable articulating the two-step Shockwave peripheral workflow: (1) Javelin for crossing, (2) IVL balloon for treatment. Understanding that distinction is critical in physician conversations.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="case-section">
+    <div class="section-header">
+      <h2>Section 4 — IVL Deployment &amp; Treatment</h2>
+      <span class="timestamp">1:00 – 1:30</span>
+    </div>
+    <div class="section-narrative">
+      <p>After crossing the AT CTO with the Javelin catheter and confirming IVUS sizing, the physician deployed a 3&nbsp;mm Shockwave IVL balloon to treat the lesion. The completion angiogram showed excellent luminal patency described as "beautiful" — with restoration of brisk flow into the dorsalis pedis.</p>
+      <div style="margin-top:0.75rem;">
+        <blockquote>
+          <div class="attrib">On crossing technique:</div>
+          <p>"I would kind of advance the wire and catheter slowly... you do have to move relatively fast."</p>
+        </blockquote>
+        <blockquote>
+          <div class="attrib">On IVUS guidance:</div>
+          <p>"It was a pretty reasonable-sized vessel on the IVUS. I used a 3&nbsp;mm Shockwave balloon to follow it."</p>
+        </blockquote>
+        <blockquote>
+          <div class="attrib">On the result:</div>
+          <p>"The completion angiogram looks beautiful, and she actually developed a palpable dorsalis pedis pulse."</p>
+        </blockquote>
+      </div>
+    </div>
+    <div class="insight-tabs">
+      <button class="tab-btn t-clinical active" onclick="switchTab(this, 'sec4', 'clinical')">
+        <span class="dot"></span>Clinical Insights
+      </button>
+      <button class="tab-btn t-consider" onclick="switchTab(this, 'sec4', 'consider')">
+        <span class="dot"></span>Other Considerations
+      </button>
+      <button class="tab-btn t-product" onclick="switchTab(this, 'sec4', 'product')">
+        <span class="dot"></span>Product
+      </button>
+    </div>
+    <div id="sec4-clinical" class="insight-panel panel-clinical active">
+      
+      <p>The physician said to move "relatively fast" through a long CTO — this is a practical tip about catheter economy. The Javelin has a finite number of pulses per session and a limited treatment length. Moving too slowly means you run out of catheter before you run out of lesion.</p>
+      <p>A palpable dorsalis pedis pulse post-procedure is a very strong clinical endpoint. It means macrovascular flow has been fully restored to the foot. In a wound healing context, this is the single most predictive sign that the ulcer will heal.</p>
+    </div>
+    <div id="sec4-consider" class="insight-panel panel-consider">
+      
+      <p>Could have added a drug-coated balloon (DCB) post-IVL to reduce restenosis. Its omission here may reflect patient age (86, where long-term patency is less the priority than immediate wound healing), vessel size, or the physician's practice pattern. Not every BTK case needs a DCB.</p>
+    </div>
+    <div id="sec4-product" class="insight-panel panel-product">
+      
+      <p>This case illustrates the two-step Shockwave peripheral workflow: (1) Javelin for crossing the CTO, (2) IVL treatment balloon for definitive vessel preparation. Both are Shockwave products. Understanding that distinction — and being able to explain it clearly — is important in rep conversations about BTK IVL.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="case-section">
+    <div class="section-header">
+      <h2>Section 5 — Destination Therapy &amp; Adjunctive Treatment</h2>
+      <span class="timestamp">Timestamps unavailable</span>
+    </div>
+    <div class="section-narrative">
+      <p>Following IVL with the 3&nbsp;mm Shockwave balloon, the completion angiogram confirmed excellent flow through the AT and into the dorsalis pedis. No additional stenting or adjunctive therapy was described.</p>
+      <p>The pre/post comparison on angiogram showed complete transformation: from peroneal-only runoff with only a wisp of dorsalis pedis, to robust AT flow with a patent dorsalis pedis and medial plantar artery.</p>
+    </div>
+    <div class="insight-tabs">
+      <button class="tab-btn t-clinical active" onclick="switchTab(this, 'sec5', 'clinical')">
+        <span class="dot"></span>Clinical Insights
+      </button>
+      <button class="tab-btn t-consider" onclick="switchTab(this, 'sec5', 'consider')">
+        <span class="dot"></span>Other Considerations
+      </button>
+      <button class="tab-btn t-product" onclick="switchTab(this, 'sec5', 'product')">
+        <span class="dot"></span>Product
+      </button>
+    </div>
+    <div id="sec5-clinical" class="insight-panel panel-clinical active">
+      
+      <p>The absence of a DCB mention in this case is notable — in below-knee disease, DCB is often added after IVL to reduce restenosis. Its omission here may reflect patient age (86, where long-term patency is less the priority than immediate wound healing), vessel size, or the physician's practice pattern.</p>
+    </div>
+    <div id="sec5-consider" class="insight-panel panel-consider">
+      
+      <p>Could have placed a tibial stent — rarely done below the knee due to poor long-term patency in small calcified vessels and the risk of future access compromise. IVL + POBA (or DCB) is the generally preferred approach in BTK disease.</p>
+    </div>
+    <div id="sec5-product" class="insight-panel panel-product">
+      
+      <p>No additional Shockwave product was used in this section. The IVL balloon result was sufficient without adjunctive devices — a demonstration of standalone IVL efficacy in this vessel territory.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="case-section">
+    <div class="section-header">
+      <h2>Section 6 — Outcomes &amp; Case Assessment</h2>
+      <span class="timestamp">1:30 – end</span>
+    </div>
+    <div class="section-narrative">
+      <p>Outcomes were excellent across all dimensions:</p>
+      <ul>
+        <li>Immediate: complete angiographic success — AT patent, dorsalis pedis palpable</li>
+        <li>Wound: heel debrided post-procedure; healed well at follow-up</li>
+        <li>Functional: no amputation required</li>
+      </ul>
+      <p style="margin-top:0.6rem;">The physician highlighted this as a case where revascularization directly enabled wound healing — a classic CLTI outcome story in a high-risk elderly patient.</p>
+    </div>
+    <div class="insight-tabs">
+      <button class="tab-btn t-clinical active" onclick="switchTab(this, 'sec6', 'clinical')">
+        <span class="dot"></span>Clinical Insights
+      </button>
+      <button class="tab-btn t-consider" onclick="switchTab(this, 'sec6', 'consider')">
+        <span class="dot"></span>Other Considerations
+      </button>
+      <button class="tab-btn t-product" onclick="switchTab(this, 'sec6', 'product')">
+        <span class="dot"></span>Product
+      </button>
+    </div>
+    <div id="sec6-clinical" class="insight-panel panel-clinical active">
+      
+      <p>Wound debridement after revascularization is standard practice — revascularize first, then debride, because debriding an ischemic wound before restoring flow accelerates tissue death. The sequence here (revascularize → debride → heal) is the textbook CLTI treatment algorithm.</p>
+    </div>
+    <div id="sec6-consider" class="insight-panel panel-consider">
+      
+      <p>In a very frail 86-year-old, palliative wound care and pain management could have been chosen over revascularization. The physician's decision to intervene — and the successful outcome — demonstrates that age alone should not disqualify patients from tibial revascularization when the anatomy is favorable.</p>
+    </div>
+    <div id="sec6-product" class="insight-panel panel-product">
+      
+      <p>This case demonstrates the Javelin + IVL balloon combination for a true long-segment tibial CTO — arguably the most challenging lesion type in below-the-knee intervention. A palpable DP pulse in an 86-year-old with AT CTO and PT occlusion is a powerful data point for any rep discussing BTK IVL with an interventionalist.</p>
+    </div>
+  </div>
+
+  <!-- CONVERSATION STARTERS -->
+  <div class="conversation-section">
+    <div class="section-label">Rep Toolkit</div>
+    <h2>Conversation Starters</h2>
+    <div class="question-card">
+      <div class="q-num">1</div>
+      <p>When you're looking at a long-segment tibial CTO like this AT occlusion, what's been your experience crossing true lumen vs. subintimal — and has having the Javelin changed how you approach those cases?</p>
+    </div>
+    <div class="question-card">
+      <div class="q-num">2</div>
+      <p>You got a palpable DP pulse at the end of the case — do you use that as a primary endpoint when you're revascularizing for wound healing, or is post-procedure angiogram your main guide?</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <span>Case Compass · For internal training use only · Not for distribution</span>
+  <div class="sw-logo"><strong>Shockwave</strong> Medical</div>
+</footer>
+
+<script>
+function switchTab(btn, sectionId, panelType) {
+  const section = btn.closest('.case-section');
+  section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  section.querySelectorAll('.insight-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel = document.getElementById(sectionId + '-' + panelType);
+  if (panel) panel.classList.add('active');
+}
+</script>
+</body>
+</html>
